@@ -1,5 +1,5 @@
 {
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "test": "bun test",
     "types": "bun check && bun check -p tests",
@@ -7,6 +7,6 @@
   },
   "devDependencies": {
     "@tsconfig/bun": "^1.0.12",
-    "@types/bun": "^1.4.4"
+    "@types/bun": "^1.4.5"
   }
 }
