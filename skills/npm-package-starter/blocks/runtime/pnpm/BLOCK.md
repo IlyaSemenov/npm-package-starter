@@ -14,6 +14,7 @@ Merge into the matching files:
 
 - `.github/workflows/publish.yml`
 - `.github/workflows/test.yml`
+- `AGENTS.md`
 - `mise.toml`
 - `package.json`
 

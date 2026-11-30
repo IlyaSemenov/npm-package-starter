@@ -4,6 +4,9 @@ jobs:
       - name: Install deps
         run: pnpm install --frozen-lockfile
 
+      - name: Check lockfile duplicates
+        run: pnpm dedupe --check
+
       - name: Lint package
         run: pnpm run lint:check
 
