@@ -44,6 +44,7 @@ Copy to the project root:
 - In a test workflow with several jobs, add the `if` condition of the `test` job to every job that does not depend on a conditioned one.
 - Keep `npx --no changesets-release ci` with every runtime: changesets-release finds the publishing workflow by the text `changesets-release ci`.
 - Keep `publish.yml` on the same `actions/checkout` and mise versions as `test.yml`.
+- Pin every GitHub Action in the project's workflows to a commit as the blocks do, including actions that only the project uses.
 - Add a `release:check` script only for checks that the test workflow does not run, and remove one that repeats them: changesets-release waits for the CI of the released commit before publishing.
 - Keep `"commit": false` in `.changeset/config.json`, which changesets-release requires.
 - `node` in `mise.toml` provides Node.js and npm, which changesets-release runs on locally and the publishing workflow publishes with.

@@ -64,7 +64,7 @@ Whenever a workflow adds or proposes a version from a block, use the latest stab
 - For Node.js, use the latest LTS major.
 - Use an older release only when the latest one breaks the build, typecheck, or tests, or falls outside a peer dependency range of another package; use the newest release that works and report why.
 - When a resolved version that works is newer than the block's version, propose updating the block in this skill to it.
-- Write the resolved version in the block's specifier form: an exact version, such as `bun = "1.4.4"` or `version: 2026.11.7` of `jdx/mise-action`, stays exact; a range, such as `^0.22.14` or `~6.0.3`, keeps its operator with the resolved version as its lower bound; and a partial version, such as `node = "24"` or `actions/checkout@v7`, keeps its precision.
+- Write the resolved version in the block's specifier form: an exact version, such as `bun = "1.4.4"` or `version: 2026.11.7` of `jdx/mise-action`, stays exact; a range, such as `^0.22.14` or `~6.0.3`, keeps its operator with the resolved version as its lower bound; a partial version, such as `node = "24"`, keeps its precision; and a GitHub Action pinned to a commit, such as `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`, takes the commit of the resolved release tag and names that tag in its comment.
   When a version carries derived values, set it through the tool that owns them, such as `corepack use pnpm@x.y.z` for `packageManager` with its integrity hash; never write derived values by hand.
 - Use the same resolved version everywhere the same tool or package appears.
 - Lock the resolved versions in the same change: package dependencies in the package-manager lockfile and `mise.toml` tools in `mise.lock`.
@@ -72,3 +72,4 @@ Whenever a workflow adds or proposes a version from a block, use the latest stab
 
 Update package dependencies as described in the selected runtime block's `BLOCK.md`.
 Resolve mise tool versions with `mise latest tool` and the mise version itself with `npm view @jdxcode/mise version`.
+Resolve the release tag of a GitHub Action with `gh api repos/OWNER/ACTION/releases/latest --jq .tag_name` and its commit with `gh api repos/OWNER/ACTION/commits/TAG --jq .sha`, which dereferences an annotated tag.
