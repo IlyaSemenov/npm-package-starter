@@ -71,10 +71,12 @@ gh api --method POST repos/OWNER/REPO/environments/npm/deployment-branch-policie
 ### 4. Push the initial commit
 
 Push the initial commit and wait for the test workflow to pass.
+`gh run watch` needs the ID of the run outside an interactive terminal; the run appears a few seconds after the push, so repeat the command of `run_id` while it is empty.
 
 ```sh
 git push -u origin main
-gh run watch --exit-status
+run_id=$(gh run list --commit "$(git rev-parse HEAD)" --workflow test.yml --json databaseId --jq '.[0].databaseId')
+gh run watch "$run_id" --exit-status
 ```
 
 ### 5. Preview the initial release
