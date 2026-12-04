@@ -82,12 +82,13 @@ gh run watch "$run_id" --exit-status
 ### 5. Remove the release status
 
 The `Release status` section of `AGENTS.md` keeps the history to the amended initial commit while the package has no users; after the initial release, every change needs a commit and a changeset of its own.
+The initial release is `package-name@1.0.0`, so the rule of `.changeset/README.md` for breaking changes before 1.0 no longer applies either.
 If the user wants to keep amending the initial commit before publishing, stop and tell them to resume `bootstrap.md` at this step when they are ready to publish.
 
-Remove the section, amend the initial commit, push it, and wait for the test workflow as in step 4.
+Remove the section and the rule, amend the initial commit, push it, and wait for the test workflow as in step 4.
 
 ```sh
-git commit --amend --no-edit AGENTS.md
+git commit --amend --no-edit AGENTS.md .changeset/README.md
 git push --force-with-lease origin main
 run_id=$(gh run list --commit "$(git rev-parse HEAD)" --workflow test.yml --json databaseId --jq '.[0].databaseId')
 gh run watch "$run_id" --exit-status

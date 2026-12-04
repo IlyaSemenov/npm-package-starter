@@ -51,5 +51,6 @@ Copy to the project root:
 - Set the version in the `$schema` URL of `.changeset/config.json` to the version of `@changesets/config` that the installed `@changesets/cli` resolves, as `changeset init` writes it, rather than the latest `@changesets/config`.
 - `repository.url` is publish-critical metadata. If `OWNER/REPO` cannot be derived reliably, ask instead of guessing.
 - The `Release status` section of `AGENTS.md` applies only to a package that has not been released; omit it from a released package.
+- The rule of `.changeset/README.md` for breaking changes before 1.0 applies only to a package before 1.0; omit it from a package at 1.0 or later.
 - Tool installation and lockfile generation happen after the full block stack is assembled.
 - Other blocks may extend files from this block by merging same-path fragments or by adding more files alongside the base ones.
