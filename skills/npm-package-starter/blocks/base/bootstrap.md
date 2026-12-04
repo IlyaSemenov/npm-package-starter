@@ -79,7 +79,21 @@ run_id=$(gh run list --commit "$(git rev-parse HEAD)" --workflow test.yml --json
 gh run watch "$run_id" --exit-status
 ```
 
-### 5. Preview the initial release
+### 5. Remove the release status
+
+The `Release status` section of `AGENTS.md` keeps the history to the amended initial commit while the package has no users; after the initial release, every change needs a commit and a changeset of its own.
+If the user wants to keep amending the initial commit before publishing, stop and tell them to resume `bootstrap.md` at this step when they are ready to publish.
+
+Remove the section, amend the initial commit, push it, and wait for the test workflow as in step 4.
+
+```sh
+git commit --amend --no-edit AGENTS.md
+git push --force-with-lease origin main
+run_id=$(gh run list --commit "$(git rev-parse HEAD)" --workflow test.yml --json databaseId --jq '.[0].databaseId')
+gh run watch "$run_id" --exit-status
+```
+
+### 6. Preview the initial release
 
 ```sh
 bun run release --dry-run --publish=local
@@ -88,7 +102,7 @@ bun run release --dry-run --publish=local
 The preview must show the release of `package-name@1.0.0` without warnings.
 Fix the cause of any warning and repeat the preview.
 
-### 6. Report to the user
+### 7. Report to the user
 
 Keep this file and its exclude rule for phase 2.
 Send the user the message below, and stop.
@@ -115,7 +129,7 @@ Prepare the first update following phase 2 of bootstrap.md.
 
 ## Phase 2: First update
 
-### 7. Check readiness
+### 8. Check readiness
 
 Run the authentication check from step 1, then check that npm has the initial version and preview the release of the first update.
 
@@ -124,11 +138,11 @@ npm view package-name@1.0.0 version --prefer-online
 bun run release --dry-run
 ```
 
-If npm does not have `package-name@1.0.0`, stop and tell the user to publish it as in step 6.
+If npm does not have `package-name@1.0.0`, stop and tell the user to publish it as in step 7.
 If the preview shows no release, stop and tell the user to commit the update with its changesets to `main` and push it.
 Otherwise, the preview must show publishing from GitHub Actions without warnings.
 
-### 8. Configure trusted publishing
+### 9. Configure trusted publishing
 
 Run the command below, confirm the operation, and complete browser-based two-factor authentication.
 
@@ -145,7 +159,7 @@ npm trust list package-name
 [The configuration expires unless it publishes within two days](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry); `npm trust list` still shows an expired configuration, and publishing fails with `ENEEDAUTH`.
 In that case, revoke it with `npm trust revoke` and repeat this step.
 
-### 9. Remove this checklist
+### 10. Remove this checklist
 
 ```sh
 sed -i.bak -e '/^\/bootstrap\.md$/d' .git/info/exclude
@@ -154,7 +168,7 @@ rm .git/info/exclude.bak
 rm bootstrap.md
 ```
 
-### 10. Report to the user
+### 11. Report to the user
 
 Send the user the message below, and stop.
 

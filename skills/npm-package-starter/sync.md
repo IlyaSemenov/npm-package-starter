@@ -52,7 +52,7 @@ In both cases:
 
 - Add `node` to `mise.toml`, the `if` condition of the `test` job, and `publish.yml` with the install step of the runtime block.
 - Limit the `npm` environment to the base branch with the commands of step 3 of `blocks/base/bootstrap.md`.
-- Right before the next release, configure the trusted publisher of `publish.yml` with the command of step 8 of `blocks/base/bootstrap.md`.
+- Right before the next release, configure the trusted publisher of `publish.yml` with the command of step 9 of `blocks/base/bootstrap.md`.
   Revoke a trusted publisher of another workflow with `npm trust list` and `npm trust revoke`.
 
 ## Lockfile updates
