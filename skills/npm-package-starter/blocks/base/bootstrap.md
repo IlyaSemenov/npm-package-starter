@@ -157,23 +157,19 @@ npm trust list package-name
 ```
 
 [The configuration expires unless it publishes within two days](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry); `npm trust list` still shows an expired configuration, and publishing fails with `ENEEDAUTH`.
-In that case, revoke it with `npm trust revoke` and repeat this step.
-
-### 10. Remove this checklist
+In that case, revoke it by the ID that `npm trust list` shows, and repeat this step:
 
 ```sh
-sed -i.bak -e '/^\/bootstrap\.md$/d' .git/info/exclude
-rm .git/info/exclude.bak
-
-rm bootstrap.md
+npm trust revoke package-name --id TRUST_ID
 ```
 
-### 11. Report to the user
+### 10. Report to the user
 
+Keep this file and its exclude rule until the first update is published.
 Send the user the message below, and stop.
 
 ````markdown
-npm now trusts the publishing workflow of `OWNER/REPO`, and publishing setup is complete.
+npm now trusts the publishing workflow of `OWNER/REPO`.
 
 Within two days, before the trust expires unused, release the first update by running in this directory:
 
@@ -182,4 +178,32 @@ bun run release
 ```
 
 It shows the release, asks for confirmation, and publishes it from GitHub Actions with provenance.
+
+Keep `bootstrap.md` until the update is published: if the trust expires first, publishing fails with `ENEEDAUTH`, and the checklist configures it again. When the release finishes, or if it fails, start an agent in this directory and send:
+
+```text
+Finish phase 2 of bootstrap.md.
+```
 ````
+
+### 11. Check the first update
+
+Check that npm has a version newer than `package-name@1.0.0`.
+
+```sh
+npm view package-name version --prefer-online
+```
+
+If npm still has only `package-name@1.0.0`, find out from the user why the release failed.
+If publishing failed with `ENEEDAUTH`, repeat steps 9 and 10.
+
+### 12. Remove this checklist
+
+```sh
+sed -i.bak -e '/^\/bootstrap\.md$/d' .git/info/exclude
+rm .git/info/exclude.bak
+
+rm bootstrap.md
+```
+
+Tell the user that the first update is published from GitHub Actions, publishing setup is complete, and `bootstrap.md` is removed.
