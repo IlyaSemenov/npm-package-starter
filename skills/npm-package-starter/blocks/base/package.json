@@ -24,6 +24,10 @@
   "publishConfig": {
     "access": "public"
   },
+  "engines": {
+    "bun": ">=1.4",
+    "node": ">=24"
+  },
   "scripts": {
     "build": "tsdown",
     "prepare": "lefthook install",

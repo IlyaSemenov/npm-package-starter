@@ -8,6 +8,7 @@ Read [README.md](README.md) completely before changing the public API, package b
 
 Read the relevant guide in [development/](development/README.md) before starting:
 
+- [supported-versions.md](development/supported-versions.md) before changing the supported versions of the runtimes.
 - [user-documentation.md](development/user-documentation.md) before changing user documentation.
 
 Extend this guide only with stable, non-obvious conventions, architecture, contracts, workflows, and gotchas that most changes need; put those of one topic in a guide in development/, and list the guide in its index and above with the task that needs it.

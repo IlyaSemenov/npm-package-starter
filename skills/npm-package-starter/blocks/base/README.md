@@ -6,6 +6,9 @@
 npm install package-name
 ```
 
+package-name runs on Node.js 24 or newer and Bun 1.4 or newer.
+The package is published as ESM only.
+
 ## Usage
 
 ```ts
