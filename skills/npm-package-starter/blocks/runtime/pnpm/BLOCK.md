@@ -7,8 +7,10 @@ Adds a Node/pnpm runtime for development and testing.
 Copy to the project root:
 
 - `tests/main.test.ts`
+- `tests/package/consumer.package-test.ts`
 - `tsconfig.json`
 - `vite.config.ts`
+- `vitest.package.config.ts`
 
 Merge into the matching files:
 
@@ -20,7 +22,7 @@ Merge into the matching files:
 
 ## Review
 
-- Replace `package-name` in `vite.config.ts`.
+- Replace `package-name` in `vite.config.ts` and `tests/package/consumer.package-test.ts`.
 
 ## Dependency updates
 

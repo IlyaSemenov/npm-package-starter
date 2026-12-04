@@ -43,7 +43,7 @@ Apply `blocks/docs/vitepress/` last when the package needs a documentation site.
 10. Run `mise install`.
 11. Run `bun install`, then update and deduplicate dependencies as described in `blocks/runtime/bun/BLOCK.md`.
 12. Run `mise lock`.
-13. Verify `bun test`, `bun run types`, `bun run lint`, and `bun run build`; when `docs/vitepress` is applied, also verify `bun run docs:build`.
+13. Verify `bun test`, `bun run types`, `bun run lint`, `bun run build`, and `bun run test:package`; when `docs/vitepress` is applied, also verify `bun run docs:build`.
 
 ## Report
 
@@ -55,7 +55,7 @@ Always tell the user:
 - which placeholders or publish-critical fields still need review
 - whether `bootstrap.md` was fully customized and remains ignored by Git
 - that all remaining repository and npm setup continues from `bootstrap.md`
-- whether `mise trust`, `mise install`, `bun install`, `mise lock`, test, types, lint, and build passed
+- whether `mise trust`, `mise install`, `bun install`, `mise lock`, test, types, lint, build, and the package test passed
 - whether the docs build passed, when `docs/vitepress` is applied
 
 ## Constraints

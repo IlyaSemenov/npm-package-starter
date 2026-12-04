@@ -10,8 +10,8 @@ jobs:
       - name: Lint package
         run: pnpm run lint:check
 
-      - name: Build package
-        run: pnpm run build
+      - name: Build and test packed package
+        run: pnpm run test:package
 
       - name: Typecheck package
         run: pnpm run types

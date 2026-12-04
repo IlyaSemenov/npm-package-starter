@@ -9,6 +9,7 @@
   },
   "scripts": {
     "test": "vitest run",
+    "test:package": "pnpm run build && vitest run --config vitest.package.config.ts",
     "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {

@@ -29,7 +29,7 @@ Copy to the project root:
 
 ## Review
 
-- Replace `package-name` in `AGENTS.md`, `README.md`, `package.json`, `.changeset/README.md`, `.changeset/initial-release.md`, and `tests/tsconfig.json`.
+- Replace `package-name` in `AGENTS.md`, `README.md`, `package.json`, `.changeset/README.md`, `.changeset/initial-release.md`, `tests/tsconfig.json`, and `tests/package/fixtures/`.
 - Replace `OWNER` and `REPO` in `package.json` only when the GitHub repository is known from a reliable source.
 - Replace `YEAR` and `author` in `LICENSE`.
 - Fill in `description` and `author`, including the `description` placeholder in `AGENTS.md`.
@@ -52,5 +52,6 @@ Copy to the project root:
 - `repository.url` is publish-critical metadata. If `OWNER/REPO` cannot be derived reliably, ask instead of guessing.
 - The `Release status` section of `AGENTS.md` applies only to a package that has not been released; omit it from a released package.
 - The rule of `.changeset/README.md` for breaking changes before 1.0 applies only to a package before 1.0; omit it from a package at 1.0 or later.
+- The runtime blocks add the package test that uses the consumer fixtures of `tests/package/fixtures/`; adapt the fixtures when the package replaces the sample `square`.
 - Tool installation and lockfile generation happen after the full block stack is assembled.
 - Other blocks may extend files from this block by merging same-path fragments or by adding more files alongside the base ones.

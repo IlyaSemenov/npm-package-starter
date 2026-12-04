@@ -7,6 +7,7 @@ Adds a Bun runtime for development and testing.
 Copy to the project root:
 
 - `tests/main.test.ts`
+- `tests/package/consumer.package-test.ts`
 - `tsconfig.json`
 
 Merge into the matching files:
@@ -16,6 +17,10 @@ Merge into the matching files:
 - `AGENTS.md`
 - `mise.toml`
 - `package.json`
+
+## Review
+
+- Replace `package-name` in `tests/package/consumer.package-test.ts`.
 
 ## Dependency updates
 

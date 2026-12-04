@@ -8,7 +8,7 @@ Read [README.md](README.md) completely before changing the public API, package b
 
 Read the relevant guide in [development/](development/README.md) before starting:
 
-- [supported-versions.md](development/supported-versions.md) before changing the supported versions of the runtimes.
+- [supported-versions.md](development/supported-versions.md) before changing the supported versions of TypeScript or of the runtimes.
 - [user-documentation.md](development/user-documentation.md) before changing user documentation.
 
 Extend this guide only with stable, non-obvious conventions, architecture, contracts, workflows, and gotchas that most changes need; put those of one topic in a guide in development/, and list the guide in its index and above with the task that needs it.
@@ -35,7 +35,7 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 - Keep integration and package-boundary tests in `tests/`, importing the package by name: they see only the public API.
 - Name runtime tests `*.test.ts` and compile-only type tests `*.type-test.ts`.
 - Keep `src/index.ts` limited to explicit public exports.
-- Export from `src/index.ts` every type that the inferred types of public values reference, so that the declarations of a consumer module can name them.
+- Export from `src/index.ts` every type that the inferred types of public values reference, so that the declarations of a consumer module can name them; the package test emits such declarations.
 - Treat `package.json` exports and supported runtimes as public contracts.
 
 ## Design
@@ -82,4 +82,4 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 
 - Run the `types` script when public types or TypeScript configuration change.
 - Run the `test` script when behavior changes.
-- Run the `build` script when package exports, declarations, or supported runtimes change.
+- Run the `test:package` script when package exports, declarations, the build configuration, or supported versions change; it builds the package first.

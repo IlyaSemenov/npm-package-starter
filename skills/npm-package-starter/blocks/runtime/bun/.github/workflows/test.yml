@@ -10,8 +10,8 @@ jobs:
       - name: Lint package
         run: bun run lint:check
 
-      - name: Build package
-        run: bun run build
+      - name: Build and test packed package
+        run: bun run test:package
 
       - name: Typecheck package
         run: bun run types
