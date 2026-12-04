@@ -6,6 +6,12 @@ description
 
 Read [README.md](README.md) completely before changing the public API, package behavior, supported runtimes, or user documentation.
 
+Record a decision in [decisions/](decisions/README.md) when an alternative has a real advantage that the chosen design gives up, such as in DX, speed, or size, or looks better than it is and would be proposed again.
+This includes a choice of implementation, such as how a function recognizes its argument.
+Comment any other non-obvious choice beside its code with a reason of one clause.
+Before changing a design that a decision records, read the decision, and update it with the change.
+Follow the rules of its index.
+
 Read the relevant guide in [development/](development/README.md) before starting:
 
 - [supported-versions.md](development/supported-versions.md) before changing the supported versions of TypeScript or of the runtimes.

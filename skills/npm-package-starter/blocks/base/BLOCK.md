@@ -17,6 +17,7 @@ Copy to the project root:
 - `AGENTS.md`
 - `bootstrap.md`
 - `CLAUDE.md`
+- `decisions/`
 - `development/`
 - `LICENSE`
 - `lefthook.yml`
@@ -29,7 +30,7 @@ Copy to the project root:
 
 ## Review
 
-- Replace `package-name` in `AGENTS.md`, `README.md`, `package.json`, `.changeset/README.md`, `.changeset/initial-release.md`, `tests/tsconfig.json`, and `tests/package/fixtures/`.
+- Replace `package-name` in `AGENTS.md`, `README.md`, `decisions/`, `package.json`, `.changeset/README.md`, `.changeset/initial-release.md`, `tests/tsconfig.json`, and `tests/package/fixtures/`.
 - Replace `OWNER` and `REPO` in `package.json` only when the GitHub repository is known from a reliable source.
 - Replace `YEAR` and `author` in `LICENSE`.
 - Fill in `description` and `author`, including the `description` placeholder in `AGENTS.md`.
