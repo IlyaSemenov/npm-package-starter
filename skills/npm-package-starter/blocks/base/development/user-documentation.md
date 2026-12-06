@@ -1,7 +1,5 @@
 # User documentation
 
-How to write the user documentation of the package in `README.md`.
-
 ## Content
 
 - Write user documentation as a guide to using the API in plain terms: what to call and what it does, not how it is typed or implemented.
