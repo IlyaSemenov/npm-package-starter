@@ -66,7 +66,9 @@ When the project keeps its development documentation in another layout, such as 
 - Merge a convention that the project already has with the block's file: add the rules it lacks, and keep its own rules and additions.
 - Add the Setup, Scripts, and Documentation sections to an existing `CONTRIBUTING.md` rather than replacing it.
 - Split a section that mixes current limitations with questions to research: describe each limitation in the topic of its mechanism, and move each question to the backlog.
-- Before moving a document, find every link to it, including links from the documentation site, its configuration, and scripts that check links or list directories, and update them in the same change.
+- Before moving a document or directory, find all references to its path and update them in the same change.
+  Check links in other documents, paths in code comments, and scripts that check links or list directories.
+  Check the documentation site's pages, configuration, and code that builds URLs from path fragments.
 
 ## Lockfile updates
 
