@@ -11,13 +11,13 @@ See the [Changesets documentation](https://github.com/changesets/changesets) for
 - Before 1.0, use `minor` for breaking changes; starting with 1.0, use `major` and remove this rule.
 - Create `.changeset/<unique-name>.md` with this format:
 
-```markdown
----
-"package-name": patch
----
+  ```markdown
+  ---
+  "package-name": patch
+  ---
 
-Describe the user-visible change.
-```
+  Describe the user-visible change.
+  ```
 
 - Briefly describe the user-observable change or new capability in the public contract, without implementation details or rationale.
   Prefer a single sentence.

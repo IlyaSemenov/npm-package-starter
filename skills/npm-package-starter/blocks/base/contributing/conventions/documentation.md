@@ -36,7 +36,7 @@
 - Record a convention in `contributing/conventions/` when developers could make different choices in a recurring situation and the project needs one rule; write it down with the first change that needs it.
 - State the situation of the choice, what to do, and when an exception is justified.
 - Give implementation details only as far as they help apply the rule, and leave the rest to the architecture.
-- Write a convention as a list, one rule per item, and continue an item with its reason or example.
+- Write a convention as a list, and keep closely related instructions in one item so that readers find and apply them together.
 
 ### Development
 

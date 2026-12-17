@@ -49,7 +49,7 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 - When a change makes a statement in a document false or produces knowledge that would change what its reader decides, update the document that owns it, as the [documentation conventions](contributing/conventions/documentation.md) describe.
   Fix a false statement rather than add an explanation next to it.
 - Mention a rejected alternative only as a one-clause reason or in a [decision](contributing/conventions/documentation.md#decisions).
-  Before changing a design that a decision records, read the decision and update it in the same change.
+- Before changing a design that a decision records, read the decision and update it in the same change.
 - Record deferred work as a [backlog item](contributing/conventions/documentation/backlog.md); when the [backlog](backlog.md) has an item for the task, update the item in the same change.
 - Add JSDoc to every exported declaration and to internal helpers whose contract, inputs, output, or failure behavior is not obvious.
 - Add inline comments beside every non-obvious invariant, algorithmic choice, safety constraint, and intentionally limited behavior.
