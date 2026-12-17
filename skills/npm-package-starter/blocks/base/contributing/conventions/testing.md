@@ -1,0 +1,22 @@
+# Testing
+
+## Placing tests
+
+- Keep focused module tests beside their source: `foo.test.ts` and `foo.type-test.ts` test `foo.ts`.
+- Test each behavior at the lowest level that can check it: a helper directly, a module that combines helpers by its own unit tests.
+- Keep a test of how several modules work together beside the module that combines them, or beside the modules it covers until such a module exists.
+- Keep a test helper that builds or reads internals beside them in `src/<module>/testing.ts`, so that nothing outside `src/` imports from `src/`.
+- Keep integration and package-boundary tests in `tests/`, importing the package by name: they see only the public API.
+  The test configuration resolves the name to `src/`, and only the package test checks the build; [a decision](../decisions/testing/package-tests-on-sources.md) weighs the alternatives.
+- Name runtime tests `*.test.ts` and compile-only type tests `*.type-test.ts`.
+
+## Writing tests
+
+- Keep tests deterministic so a failure repeats on every run.
+  Generate random inputs from an explicit seed and print the seed in failure messages so the failing input can be replayed.
+- Order the tests of a file and of each `describe` block as the chapters of a description of the contract: the main case first, then its variations, errors, and edge cases.
+  Add a new test at its place in this order rather than at the end of its file or block.
+- Add a `describe` block where the file gives a reason for it: several APIs or behaviors in one file, or a fixture that belongs to some cases but not all.
+  Name such a block after what it covers and keep its fixtures inside it.
+- Distinguish several same-kind values by role rather than by order.
+  When values differ only by order, number them with digits instead of ordinal words.

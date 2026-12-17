@@ -12,10 +12,11 @@ This guide covers working on the package; [README.md](README.md) covers using it
 
 ## Documentation
 
-- [Agent instructions](AGENTS.md): rules for code, documentation, tests, and checks that every change follows.
+- [Agent instructions](AGENTS.md): rules for code, documentation, and checks that every change follows.
 - Conventions:
   - [Documentation](contributing/conventions/documentation.md): where to record knowledge, and how to write each kind of document.
   - [User documentation](contributing/conventions/documentation/user-documentation.md): how to write the package documentation for its users.
+  - [Testing](contributing/conventions/testing.md): where to place tests and how to write them.
   - [Supported versions](contributing/conventions/supported-versions.md): how to change the supported versions of TypeScript and the runtimes.
 - [Decisions](contributing/decisions.md): trade-offs between designs, to weigh before proposing another design.
 - [Backlog](backlog.md): work to do, ideas, and questions to research.
