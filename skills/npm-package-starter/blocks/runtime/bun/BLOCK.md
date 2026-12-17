@@ -15,6 +15,7 @@ Merge into the matching files:
 - `.github/workflows/publish.yml`
 - `.github/workflows/test.yml`
 - `AGENTS.md`
+- `CONTRIBUTING.md`
 - `mise.toml`
 - `package.json`
 
@@ -35,6 +36,7 @@ Merge into the matching files:
 - When the project runs `vue-tsc` or `nuxt typecheck`, use the latest `typescript` 6.x and keep `bun check` for the other type checks.
   `typescript` 7 has no JavaScript API, which `vue-tsc` requires.
 - Insert each workflow fragment after `Setup mise` in the base workflow of the same name.
+- Insert the Setup section of `CONTRIBUTING.md` before Scripts.
 - The test workflow fragment runs the `lint:check` script of the linting block.
 - Keep `paths` in `tests/tsconfig.json` itself, even when the project declares them in the `tsconfig.json` that it extends.
   Bun reads `paths` only from the nearest config, not from an extended one, and otherwise resolves an import of the package by name to its build through `exports`, so tests run against a stale `dist`.

@@ -17,6 +17,7 @@ Merge into the matching files:
 - `.github/workflows/publish.yml`
 - `.github/workflows/test.yml`
 - `AGENTS.md`
+- `CONTRIBUTING.md`
 - `mise.toml`
 - `package.json`
 
@@ -33,5 +34,6 @@ Merge into the matching files:
 ## Notes
 
 - Insert each workflow fragment after `Setup mise` in the base workflow of the same name.
+- Insert the Setup section of `CONTRIBUTING.md` before Scripts.
 - Replace `bun run` with `pnpm run` in `bootstrap.md`.
 - The test workflow fragment assumes the package is installed, built, and tested through pnpm scripts, and runs the `lint:check` script of the linting block.

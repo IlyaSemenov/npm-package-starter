@@ -51,7 +51,10 @@ What the starter configures:
 - Releases managed with Changesets: released on demand from the maintainer's terminal with [changesets-release](https://github.com/IlyaSemenov/changesets-release) and published from GitHub Actions with npm provenance.
 - Test automation through GitHub Actions.
 - A personalized MIT license.
-- A starting `AGENTS.md`.
+- Development documentation structure, including:
+  - `AGENTS.md` with the rules that every change follows.
+  - `CONTRIBUTING.md` as the entry point for contributors: setup, scripts, and the catalog of documents.
+  - Conventions on where to record knowledge and how to write each kind of document.
 - CI database service: optional PostgreSQL for tests that need it.
 - Documentation site: optional VitePress site published to GitHub Pages.
 - Markdown linting and editor defaults.

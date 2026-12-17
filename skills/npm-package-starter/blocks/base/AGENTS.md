@@ -6,19 +6,7 @@ description
 
 Read [README.md](README.md) completely before changing the public API, package behavior, supported runtimes, or user documentation.
 
-Record a decision in [decisions/](decisions/README.md) when an alternative has a real advantage that the chosen design gives up, such as in DX, speed, or size, or looks better than it is and would be proposed again.
-This includes a choice of implementation, such as how a function recognizes its argument.
-Comment any other non-obvious choice beside its code with a reason of one clause.
-Before changing a design that a decision records, read the decision, and update it with the change.
-Follow the rules of its index.
-
-Read the relevant guide in [development/](development/README.md) before starting:
-
-- [supported-versions.md](development/supported-versions.md) before changing the supported versions of TypeScript or of the runtimes.
-- [user-documentation.md](development/user-documentation.md) before changing user documentation.
-
-Extend this guide only with stable, non-obvious conventions, architecture, contracts, workflows, and gotchas that most changes need; put those of one topic in a guide in development/, and list the guide in its index and above with the task that needs it.
-Do not catalog files or restate information evident from their names and locations.
+Before starting a task, find the documents that cover it in the [project documentation](CONTRIBUTING.md#documentation) and read them.
 
 ## Release status
 
@@ -52,6 +40,7 @@ The package is at version 0.0.0 and has no users; remove this section with the i
   Do not extract code that only looks alike.
 - Split a module when it holds several distinct concepts that read better apart.
 - Before adding a helper, search for an existing one that does the same.
+- Do not reshape existing code for an item of the backlog before its work starts.
 
 ## Refactoring
 
@@ -59,8 +48,12 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 
 ## Documentation
 
+- When a change makes a statement in a document false or produces knowledge that would change what its reader decides, update the document that owns it, as the [documentation conventions](contributing/conventions/documentation.md) describe.
+  Fix a false statement rather than add an explanation next to it.
+- Mention a rejected alternative only as a one-clause reason or in a [decision](contributing/conventions/documentation.md#decisions).
+  Before changing a design that a decision records, read the decision and update it in the same change.
+- Record deferred work as a [backlog item](contributing/conventions/documentation/backlog.md); when the [backlog](backlog.md) has an item for the task, update the item in the same change.
 - Write public README and JSDoc text for package users who do not know the implementation.
-- When a change makes an existing statement false, fix that statement rather than add an explanation next to it.
 - Add JSDoc to every exported declaration and to internal helpers whose contract, inputs, output, or failure behavior is not obvious.
 - Add inline comments beside every non-obvious invariant, algorithmic choice, safety constraint, and intentionally limited behavior.
 - Update nearby JSDoc and inline comments whenever the documented code changes, and remove comments that no longer apply.

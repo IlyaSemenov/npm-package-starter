@@ -15,10 +15,11 @@ Copy to the project root:
 - `.markdownlint.yaml`
 - `.vscode/`
 - `AGENTS.md`
+- `backlog.md`
 - `bootstrap.md`
 - `CLAUDE.md`
-- `decisions/`
-- `development/`
+- `CONTRIBUTING.md`
+- `contributing/`
 - `LICENSE`
 - `lefthook.yml`
 - `mise.toml`
@@ -30,7 +31,7 @@ Copy to the project root:
 
 ## Review
 
-- Replace `package-name` in `AGENTS.md`, `README.md`, `decisions/`, `package.json`, `.changeset/README.md`, `.changeset/initial-release.md`, `tests/tsconfig.json`, and `tests/package/fixtures/`.
+- Replace `package-name` in `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `contributing/decisions/`, `package.json`, `.changeset/README.md`, `.changeset/initial-release.md`, `tests/tsconfig.json`, and `tests/package/fixtures/`.
 - Replace `OWNER` and `REPO` in `package.json` only when the GitHub repository is known from a reliable source.
 - Replace `YEAR` and `author` in `LICENSE`.
 - Fill in `description` and `author`, including the `description` placeholder in `AGENTS.md`.
