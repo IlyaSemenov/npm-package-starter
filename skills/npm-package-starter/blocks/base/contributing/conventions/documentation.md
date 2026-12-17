@@ -19,7 +19,7 @@
 ### User documentation
 
 - [Write user documentation](documentation/user-documentation.md) when users of the package need to know what they can do and how.
-- Keep what only contributors need out of `README.md`: it is published with the package.
+- Keep information intended only for contributors out of user documentation.
 
 ### Architecture
 
@@ -79,7 +79,8 @@
 
 - Put a link where the reader makes the decision that depends on it.
 - Give a command, path, or value beside the link when the reader applies it in the described task, and keep the conditions and explanations in the owning document.
-- Refer to code by its path from the repository root in backticks, and to a place in a file by the name of its function or other symbol.
+- Write code paths in backticks, relative to the repository root unless the document specifies another base directory, such as a package's `src/`.
+  To point to a specific place in a file, name the function or other symbol.
 - Keep the assets of `<name>.md` in the directory `<name>/` beside it, and the assets shared by several documents in a directory of their own.
 
 ## Format
