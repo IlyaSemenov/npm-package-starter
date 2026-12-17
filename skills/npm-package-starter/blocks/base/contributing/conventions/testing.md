@@ -8,7 +8,11 @@
 - Keep a test helper that builds or reads internals beside them in `src/<module>/testing.ts`, so that nothing outside `src/` imports from `src/`.
 - Keep integration and package-boundary tests in `tests/`, importing the package by name: they see only the public API.
   The test configuration resolves the name to `src/`, and only the package test checks the build; [a decision](../decisions/testing/package-tests-on-sources.md) weighs the alternatives.
-- Name runtime tests `*.test.ts` and compile-only type tests `*.type-test.ts`.
+- Give each kind of test a file suffix that tells which script runs it:
+  - `*.test.ts`: runtime tests, which the `test` script runs.
+  - `*.type-test.ts`: compile-only type tests, which only the `types` script checks.
+  - `*.package-test.ts`: the package test, which the `test:package` script runs after the build.
+- Give a new kind of test that needs a run of its own, such as browser tests with a separate runner, a suffix of its own, so that the `test` script does not pick it up.
 
 ## Writing tests
 
