@@ -55,6 +55,19 @@ In both cases:
 - Right before the next release, configure the trusted publisher of `publish.yml` with the command of step 9 of `blocks/base/bootstrap.md`.
   Revoke a trusted publisher of another workflow by the ID that `npm trust list` shows, with `npm trust revoke --id`.
 
+## Documentation migrations
+
+When the project keeps its development documentation in another layout, such as topic directories at the root or topic rules in `AGENTS.md`:
+
+- Map each document to a kind of `blocks/base/contributing/conventions/documentation.md` by what its reader does with it, not by its name or location.
+- Move a document to the path of its kind and keep its text; propose rewriting text that breaks a convention as a separate change.
+- Turn a directory index, such as `<topic>/README.md`, into the overview `<topic>.md` beside the directory.
+- Keep a kind that the block lacks, such as research into other libraries, with its own overview and writing rules, as the Other kinds of knowledge section of that file describes.
+- Merge a convention that the project already has with the block's file: add the rules it lacks, and keep its own rules and additions.
+- Add the Setup, Scripts, and Documentation sections to an existing `CONTRIBUTING.md` rather than replacing it.
+- Split a section that mixes current limitations with questions to research: describe each limitation in the topic of its mechanism, and move each question to the backlog.
+- Before moving a document, find every link to it, including links from the documentation site, its configuration, and scripts that check links or list directories, and update them in the same change.
+
 ## Lockfile updates
 
 Include lockfile updates with the safe mechanical change that caused them:
