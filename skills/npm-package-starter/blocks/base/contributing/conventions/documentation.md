@@ -86,4 +86,5 @@
 
 - Follow the prose rules in the Documentation section of [AGENTS.md](../../AGENTS.md); JSDoc and comments follow them too.
 - Describe the base mechanism and its contract first, then its extensions and variants.
+- Order a list of rules from the most important, or in another order that its reader follows, such as the order of the work, and add a new rule at its place in that order rather than at the end.
 - Use a table only when a list cannot show the relations of several equally important dimensions.

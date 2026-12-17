@@ -8,10 +8,10 @@
   - [Retries of failed requests](backlog/retries-of-failed-requests.md): retrying a request that failed with a network error, after a delay that grows with each attempt.
   ```
 
-- When the backlog has no items, write "The backlog is empty." in it.
 - Order the items by importance, most important first: add a new item where it roughly fits, without reordering the others.
 - When the list grows hard to scan, group the items as the project needs, such as by importance under Next and Later, by the part of the project they change, or with ideas that have no use case yet apart from the rest.
 - Keep items that build on each other next to each other, in dependency order.
+- When the backlog has no items, write "The backlog is empty." in it.
 
 ## Content of an item
 
