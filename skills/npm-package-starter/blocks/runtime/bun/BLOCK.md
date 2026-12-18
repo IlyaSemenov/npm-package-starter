@@ -27,6 +27,8 @@ Merge into the matching files:
 
 - After `bun install`, run `bun update --latest` to raise dependencies in `package.json` and `bun.lock` to their latest releases; it keeps each specifier's form.
   In an existing project, pass only the added or changed packages.
+- `bun update --latest` also raises the alias of the minimum TypeScript version, `typescript-6`, to the latest major of `typescript`.
+  Set it back to the latest release of its major, keeping the exact specifier, such as `bun add -d typescript-6@npm:typescript@6.0.3`; `npm view typescript@6 version --json` lists the releases.
 - Run `bun dedupe` after every dependency update.
 
 ## Notes

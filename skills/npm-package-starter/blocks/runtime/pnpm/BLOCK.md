@@ -29,6 +29,8 @@ Merge into the matching files:
 
 - After `pnpm install`, run `pnpm update --latest` to raise dependencies in `package.json` and `pnpm-lock.yaml` to their latest releases; it keeps each specifier's form.
   In an existing project, pass only the added or changed packages.
+- `pnpm update --latest` also raises the alias of the minimum TypeScript version, `typescript-6`, to the latest major of `typescript`.
+  Set it back to the latest release of its major, keeping the exact specifier, such as `pnpm add -D typescript-6@npm:typescript@6.0.3`; `npm view typescript@6 version --json` lists the releases.
 - Run `pnpm dedupe` after every dependency update.
 
 ## Notes
