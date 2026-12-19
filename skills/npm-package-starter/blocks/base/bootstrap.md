@@ -118,6 +118,7 @@ bun run release --publish=local
 ```
 
 It shows the release and asks for confirmation; npm then asks for authentication in the terminal or browser.
+If it stops with an error after the release commit, fix the cause and finish the release with `bun run release --resume --publish=local`.
 
 npm trusts a publishing workflow only for an existing package, so this first version is published from your terminal without provenance. Later versions are published from GitHub Actions once npm trusts the workflow, which is configured right before the first update because it expires if unused for two days.
 
@@ -139,7 +140,8 @@ npm view package-name@1.0.0 version --prefer-online
 bun run release --dry-run
 ```
 
-If npm does not have `package-name@1.0.0`, stop and tell the user to publish it as in step 7.
+If the preview reports that the release `Release package-name@1.0.0` is incomplete, stop and tell the user to finish it with `bun run release --resume --publish=local`.
+Otherwise, if npm does not have `package-name@1.0.0`, stop and tell the user to publish it as in step 7.
 If the preview shows no release, stop and tell the user to commit the update with its changesets to `main` and push it.
 Otherwise, the preview must show publishing from GitHub Actions without warnings.
 
@@ -189,14 +191,37 @@ Finish phase 2 of bootstrap.md.
 
 ### 11. Check the first update
 
-Check that npm has a version newer than `package-name@1.0.0`.
+Check the state of the newest release commit on npm, in the tags, and in GitHub Releases.
 
 ```sh
-npm view package-name version --prefer-online
+bun run release --resume --dry-run
 ```
 
-If npm still has only `package-name@1.0.0`, find out from the user why the release failed.
-If publishing failed with `ENEEDAUTH`, repeat steps 9 and 10.
+- If it reports that a release newer than `package-name@1.0.0` is completely released, continue with step 12.
+- If it reports that `Release package-name@1.0.0` is completely released, the first update stopped before its release commit: find out from the user why, tell them to fix the cause and release it again as the message of step 10 describes, and stop.
+- If it reports that the publishing workflow is already running, wait for the run that it links with `gh run watch RUN_ID --exit-status`, and repeat this step.
+- Otherwise, the release is incomplete; find the run of the publishing workflow at its release commit:
+
+  ```sh
+  release_commit=$(git log -1 --format=%H --grep='^Release ')
+  run_id=$(gh run list --workflow publish.yml --commit "$release_commit" --json databaseId --jq '.[0].databaseId')
+  echo "$run_id"
+  ```
+
+  If `gh run list` fails, fix its cause and repeat this step.
+  If it prints no run, wait a minute and run it again once, since GitHub may list a dispatched run late.
+
+  - If there is still no run, GitHub lists no run of the workflow for this release, for example because pushing the release commit failed.
+    Tell the user the output of `bun run release --resume --dry-run` and that `bun run release --resume` finishes the release once the cause is fixed, unless that output advises another way; then they send `Finish phase 2 of bootstrap.md.` to an agent.
+    Stop.
+  - Otherwise, check the run with `gh run view "$run_id" --json status,conclusion`.
+    If it has not completed, wait for it with `gh run watch "$run_id" --exit-status` and repeat this step; if it has succeeded, repeat this step.
+    Otherwise, read the log of the failed run with `gh run view "$run_id" --log-failed`.
+    If publishing failed with `ENEEDAUTH`, repeat step 9 and send the message of step 10 with the command below instead of `bun run release`.
+    Otherwise, tell the user the cause, the command below that finishes the release once the cause is fixed, and that they then send `Finish phase 2 of bootstrap.md.` to an agent.
+    The command is `gh run rerun RUN_ID`: a re-run publishes at the release commit even when `main` has moved past it, and skips what is done.
+    GitHub re-runs only runs from the last 30 days; for an older run, the command is `bun run release --resume`, unless the output of `bun run release --resume --dry-run` advises another way.
+    Stop.
 
 ### 12. Remove this checklist
 
