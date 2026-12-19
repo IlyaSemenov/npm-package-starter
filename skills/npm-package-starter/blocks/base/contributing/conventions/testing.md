@@ -6,8 +6,9 @@
 - Test each behavior at the lowest level that can check it: a helper directly, a module that combines helpers by its own unit tests.
 - Keep a test of how several modules work together beside the module that combines them, or beside the modules it covers until such a module exists.
 - Keep a test helper that builds or reads internals beside them in `src/<module>/testing.ts`, so that nothing outside `src/` imports from `src/`.
-- Keep integration and package-boundary tests in `tests/`, importing the package by name: they see only the public API.
+- Keep in `tests/` the tests of behavior that no module owns, such as a scenario across several entry points of the package, and package-boundary tests, importing the package by name: they see only the public API.
   The test configuration resolves the name to `src/`, and only the package test checks the build; [a decision](../decisions/testing/package-tests-on-sources.md) weighs the alternatives.
+  A need for an external service or a fixture of its own does not move a test there.
 - Give each kind of test a file suffix that tells which script runs it:
   - `*.test.ts`: runtime tests, which the `test` script runs.
   - `*.type-test.ts`: compile-only type tests, which only the `types` script checks.
