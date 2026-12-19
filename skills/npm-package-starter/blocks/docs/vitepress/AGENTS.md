@@ -4,7 +4,7 @@ Before changing the public API, package behavior, supported runtimes, or user do
 
 ## Documentation
 
-- Update the affected site pages together with a change to the public API or behavior.
+- Update the affected site pages together with a change to the public API or behavior, as the [user documentation conventions](contributing/conventions/documentation/user-documentation.md) describe.
 
 ## Checks
 
