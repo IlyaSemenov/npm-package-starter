@@ -81,7 +81,7 @@ gh run watch "$run_id" --exit-status
 
 ### 5. Remove the release status
 
-The `Release status` section of `AGENTS.md` keeps the history to the amended initial commit while the package has no users; after the initial release, every change needs a commit and a changeset of its own.
+The `Release status` section of `AGENTS.md` keeps the history to the amended initial commit while the package has no users; after the initial release, every change needs a commit of its own, and a change that needs a release also needs a changeset, as `.changeset/README.md` describes.
 The initial release is `package-name@1.0.0`, so the rule of `.changeset/README.md` for breaking changes before 1.0 no longer applies either.
 If the user wants to keep amending the initial commit before publishing, stop and tell them to resume `bootstrap.md` at this step when they are ready to publish.
 
