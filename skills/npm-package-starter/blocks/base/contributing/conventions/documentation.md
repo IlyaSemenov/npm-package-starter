@@ -40,7 +40,7 @@
 
 ### Development
 
-- Describe a recurring operation that the scripts in [CONTRIBUTING.md](../../CONTRIBUTING.md) do not cover, such as running benchmarks, in `contributing/development/<task>.md`.
+- Describe a recurring operation that the scripts in [CONTRIBUTING.md](../../CONTRIBUTING.md#scripts) do not cover, such as running benchmarks, in `contributing/development/<task>.md`.
 - State its prerequisites, actions, and expected result, and how to choose the next step based on the observed behavior.
 - Write an action as a CLI command rather than as steps in a web interface when the service has a suitable CLI, such as `gh` for GitHub: an agent can run a command itself.
 
@@ -58,19 +58,20 @@
 
 ### Other kinds of knowledge
 
-- When the project accumulates a recurring kind of knowledge that none of the kinds above fits, with its own readers and writing rules, such as research into how other libraries handle a scenario, give it an overview `contributing/<kind>.md` and put its writing rules in `contributing/conventions/documentation/<kind>.md`.
+- When the project accumulates a recurring kind of knowledge that none of the kinds above fits, with its own readers and writing rules, such as research into how other libraries handle a scenario, give it an overview `contributing/<kind>.md`, put its writing rules in `contributing/conventions/documentation/<kind>.md`, and add a section before this one that tells when to record knowledge of that kind and links its writing rules.
 
 ## Navigation
 
 - Add a new document to the nearest overview, and a new topic in `contributing/` to the [documentation catalog](../../CONTRIBUTING.md#documentation).
 - Keep every document for contributors reachable by links from the catalog; user documentation has its own navigation.
-- Update every link to a document when moving or removing it.
+- Update every link to a document when moving or removing it, including links from user documentation, code comments, and scripts that check links.
 - Describe a link so that the reader sees when to open the document.
 
 ### Topics and their parts
 
 - Start a topic as one file `<topic>.md`.
 - When a part of the topic is convenient to study and change on its own, move it to `<topic>/<part>.md`, and keep in the original file the overall model, the shared rules, and links to its direct parts.
+  Put the links to the parts in the last section of the original file, after the shared content that the parts build on, and name the section after what the parts are, such as Built-in drivers.
   Apply this at any depth.
 - Move out even a short instruction when only a separate task needs it.
 - Let independent topics share a directory without an overview of their own, and list them in the nearest common overview, as the catalog lists `contributing/conventions/`.

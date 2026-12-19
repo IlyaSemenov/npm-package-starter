@@ -7,4 +7,5 @@
 - Keep the description of one mechanism in one topic, even when several modules take part in it.
 - Name a file or a directory when its path defines a responsibility, a boundary, or an extension point and helps decide where to make a change.
 - Add to the overview a map of code paths to topics when the location of the code does not show which topics a change affects.
+  List each topic in the map with the code paths that it describes, and each part of a topic under its topic with the paths of the part, so that a reader opens only the topics and parts that cover the files they change.
 - Describe a limitation of the current implementation in the topic of the mechanism that has it, and track the question of whether and how to remove it in the [backlog](backlog.md).
