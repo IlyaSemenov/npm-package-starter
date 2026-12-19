@@ -34,7 +34,10 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 - Give a domain rule or contract a function of its own at its first use, such as how a cache key is built or which values an option accepts, so that the next use finds it; move such a function to a module of its own when several modules use it.
   Do not extract code that only looks alike.
 - Split a module when it holds several distinct concepts that read better apart.
+- Check a call or a value that types reject against an interface whose only property is named after the reason, such as `NotAKey`, rather than against `never`, so that the error tells the reason.
+  Give the property the details that users need to fix the call, such as the accepted keys, or `never` when there are none.
 - Do not reshape existing code for an item of the backlog before its work starts.
+  When a change introduces a concept that an item of the backlog will extend, such as an option set or an event type, name and shape it for that item too.
 
 ## Refactoring
 
