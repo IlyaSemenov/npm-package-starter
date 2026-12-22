@@ -63,6 +63,7 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 - Use One Sentence Per Line for connected prose, including JSDoc and code comments: do not wrap a sentence across lines.
 - Keep semantically connected explanations as prose paragraphs, and use lists for separate assertions.
 - Link a file of another repository by a tag or a commit, such as of the version you checked, never by a branch such as `main`, whose file changes.
+  Link the description of a library as a whole, such as its README, without a version.
 
 ## Changesets
 

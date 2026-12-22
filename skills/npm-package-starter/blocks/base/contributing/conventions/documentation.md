@@ -64,6 +64,7 @@
 
 - Add a new document to the nearest overview, and a new topic in `contributing/` to the [documentation catalog](../../CONTRIBUTING.md#documentation).
 - Keep every document for contributors reachable by links from the catalog; user documentation has its own navigation.
+- When moving knowledge between documents, keep its content, and resolve the contradictions that the move reveals.
 - Update every link to a document when moving or removing it, including links from user documentation, code comments, and scripts that check links.
 - Describe a link so that the reader sees when to open the document.
 
