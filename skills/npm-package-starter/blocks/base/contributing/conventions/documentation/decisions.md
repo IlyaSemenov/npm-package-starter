@@ -18,7 +18,7 @@
 ## Maintaining a decision
 
 - Link the decision where a reader may want to change the design, such as from its contract in the architecture; do not link the design back from the decision.
-- In a comment next to the code that implements a decision, give its reason in one clause and the path of the decision.
+- In a comment next to the code that implements a decision, give the path of the decision, and add its reason in one clause only when the reason is clear without describing the alternatives.
   Give a measurement in the comment only when the reason rests on it, such as a cost of an order of magnitude rather than of a few percent.
 - Update the decision when the choice or its premises change.
 - When the comparison becomes irrelevant, remove the decision and the links to it.
