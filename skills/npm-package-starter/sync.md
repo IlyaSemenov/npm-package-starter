@@ -13,8 +13,19 @@ This skill is planning-only. Automated sync is not implemented.
 2. Identify which blocks it already matches.
    - Ignore `bootstrap.md` and its temporary ignore rule; they belong only to the scaffold lifecycle.
 3. Record missing blocks and drift from the starter.
-4. Separate safe mechanical changes from local customizations.
+4. Separate safe mechanical changes from local customizations by the [origin of each difference](#drift-origin).
 5. Stop before broad config rewrites unless the user explicitly asks for them.
+
+## Drift origin
+
+Before classifying a difference, look for the project's version in the Git history of the starter, such as with `git log --follow -p -- <block file>`:
+
+- If it matches an earlier version of the block, the project is outdated: propose the update as a safe mechanical change.
+- If it matches no earlier version, treat it as a local customization: keep it and report the difference.
+- If the skill is installed without its Git history, report the origin as unknown.
+
+Compare the differing fragment rather than the whole file, because projects fill placeholders and merge fragments of several blocks.
+When a fragment is missing from the history of its file, search the whole `blocks/` history, including deleted files, because content moves between blocks.
 
 ## Hook migrations
 
