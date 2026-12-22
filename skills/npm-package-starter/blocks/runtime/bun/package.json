@@ -1,5 +1,5 @@
 {
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "test": "bun test",
     "test:package": "bun run build && bun test ./tests/package/consumer.package-test.ts",
@@ -8,6 +8,6 @@
   },
   "devDependencies": {
     "@tsconfig/bun": "^1.0.12",
-    "@types/bun": "^1.4.5"
+    "@types/bun": "^1.5.0"
   }
 }

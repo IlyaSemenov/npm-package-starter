@@ -1,6 +1,7 @@
 {
   "extends": "tsconfig-vite-node",
   "compilerOptions": {
+    "types": ["node"],
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },

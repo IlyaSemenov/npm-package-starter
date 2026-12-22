@@ -37,4 +37,6 @@ Merge into the matching files:
 - In `contributing/conventions/documentation/user-documentation.md`, insert the fragment's Site section before Content.
 - Insert the test workflow fragment after `Test package`.
 - With `runtime/pnpm`, replace `bun install --frozen-lockfile` with `pnpm install --frozen-lockfile` in `docs.yml`, and `bun run docs:build` with `pnpm run docs:build` in `docs.yml` and the test workflow.
+- With `runtime/pnpm`, add `pnpm-workspace.yaml` with `esbuild: false` under `allowBuilds`, or merge the entry into an existing one.
+  pnpm fails the installation while the build script of `esbuild`, a dependency of VitePress, is neither allowed nor denied, and VitePress works without running it.
 - Keep `docs.yml` on the same `actions/checkout` and mise versions as `test.yml`.

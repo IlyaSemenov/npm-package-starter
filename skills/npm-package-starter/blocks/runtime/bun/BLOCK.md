@@ -36,7 +36,7 @@ Merge into the matching files:
 - The `types` script replaces the base script that runs `tsc`.
   Keep `typescript` in `devDependencies`, because tsdown uses it to generate declarations.
 - When the project runs `vue-tsc` or `nuxt typecheck`, use the latest `typescript` 6.x and keep `bun check` for the other type checks.
-  `typescript` 7 has no JavaScript API, which `vue-tsc` requires.
+  `typescript` 7 does not provide the JavaScript API of `typescript` 6, which `vue-tsc` requires.
 - Insert each workflow fragment after `Setup mise` in the base workflow of the same name.
 - Insert the Setup section of `CONTRIBUTING.md` before Scripts.
 - The test workflow fragment runs the `lint:check` script of the linting block.

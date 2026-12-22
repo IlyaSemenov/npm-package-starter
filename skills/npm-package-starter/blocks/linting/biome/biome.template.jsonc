@@ -21,6 +21,9 @@
     }
   },
   "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
     "formatter": {
       // Formatting embedded code mangles fenced Markdown examples with frontmatter.
       "formatEmbeds": false

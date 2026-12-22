@@ -20,6 +20,11 @@
       "semicolons": "asNeeded"
     }
   },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
   "assist": {
     "enabled": true,
     "actions": {
