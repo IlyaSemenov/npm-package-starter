@@ -1,2 +1,2 @@
-[settings.node]
-corepack = true
+[tools]
+pnpm = "12.30.1"
