@@ -1,4 +1,4 @@
-// Checks the packed package as a consumer project installs it; the `test:package` script builds it first.
+// Checks the packed package in consumer projects; the `test:package` script builds it first.
 
 import { afterAll, beforeAll, expect, test } from "bun:test"
 import { join } from "node:path"
