@@ -39,6 +39,8 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.12.15
+          # A cache entry that another workflow wrote could replace the tools that publish the package.
+          cache: false
 
       # Runtime blocks insert the install step here.
 
