@@ -23,7 +23,7 @@ Merge into the matching files:
 
 ## Review
 
-- Replace `package-name` in `vite.config.ts` and `tests/package/consumer.package-test.ts`.
+- Replace `package-name` in `vite.config.ts`.
 
 ## Dependency updates
 

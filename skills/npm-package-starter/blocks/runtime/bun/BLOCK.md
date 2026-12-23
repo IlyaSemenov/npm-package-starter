@@ -19,10 +19,6 @@ Merge into the matching files:
 - `mise.toml`
 - `package.json`
 
-## Review
-
-- Replace `package-name` in `tests/package/consumer.package-test.ts`.
-
 ## Dependency updates
 
 - After `bun install`, run `bun update --latest` to raise dependencies in `package.json` and `bun.lock` to their latest releases; it keeps each specifier's form.

@@ -50,14 +50,14 @@ Copy to the project root:
 - Add a `release:check` script only for checks that the test workflow does not run, and remove one that repeats them: changesets-release waits for the CI of the released commit before publishing.
 - Keep `"commit": false` in `.changeset/config.json`, which changesets-release requires.
 - `node` in `mise.toml` provides Node.js and npm, which changesets-release runs on locally and the publishing workflow publishes with.
+  npm-consumer uses the same npm to pack the package.
 - Set the version in the `$schema` URL of `.changeset/config.json` to the version of `@changesets/config` that the installed `@changesets/cli` resolves, as `changeset init` writes it, rather than the latest `@changesets/config`.
 - `repository.url` is publish-critical metadata. If `OWNER/REPO` cannot be derived reliably, ask instead of guessing.
 - The `Release status` section of `AGENTS.md` applies only to a package that has not been released; omit it from a released package.
 - The rule of `.changeset/README.md` for breaking changes before 1.0 applies only to a package before 1.0; omit it from a package at 1.0 or later.
-- The runtime blocks add the package test that uses the consumer fixtures of `tests/package/fixtures/`; adapt the fixtures when the package replaces the sample `square`.
-  When the fixtures need an extra package, such as a database driver, keep it out of reach of the package under test, so that its undeclared imports still fail.
-  Leave the package and its declared dependencies in the `node_modules` of the temporary directory, move the consumer to a subdirectory, and link the extra package in the `node_modules` of that subdirectory.
-  When the declarations of a dependency have errors of their own, make the package test ignore the errors in the files of the dependencies rather than enable `skipLibCheck`, which would also skip the declarations of the package and of the consumer.
-  Turn off `exactOptionalPropertyTypes` only when the types of a dependency are incompatible with it in a use that the fixtures need, and give the reason in a comment.
+- The runtime blocks add the package test, which uses [npm-consumer](https://github.com/IlyaSemenov/npm-consumer) and the consumer fixtures of `tests/package/fixtures/`; adapt the fixtures when the package replaces the sample `square`.
+  When the fixtures need an optional peer dependency of the package or an extra package, such as a database driver, list it in `dependencies` of `createConsumer`: npm-consumer adds neither by itself.
+  When the declarations of a dependency have errors of their own, list it in `ignoreDependencyErrors` of the check rather than enable `skipLibCheck`, which would also skip the declarations of the package and of the consumer.
+  Turn off `exactOptionalPropertyTypes` in `compilerOptions` of the check only when the types of a dependency are incompatible with it in a use that the fixtures need, and give the reason in a comment.
 - Tool installation and lockfile generation happen after the full block stack is assembled.
 - Other blocks may extend files from this block by merging same-path fragments or by adding more files alongside the base ones.

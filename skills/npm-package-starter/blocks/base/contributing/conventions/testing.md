@@ -13,6 +13,7 @@
   - `*.test.ts`: runtime tests, which the `test` script runs.
   - `*.type-test.ts`: compile-only type tests, which only the `types` script checks.
   - `*.package-test.ts`: the package test, which the `test:package` script runs after the build.
+    See npm-consumer's [guide to choosing what to test](https://github.com/IlyaSemenov/npm-consumer#choosing-what-to-test) for scenarios to cover in the package test.
 - Give a new kind of test that needs a run of its own, such as browser tests with a separate runner, a suffix of its own, so that the `test` script does not pick it up.
 - Export a value of every new kind that users create with the package, such as a client or a plugin, from the consumer modules in `tests/package/fixtures/`, so that the package test emits its declaration.
 
