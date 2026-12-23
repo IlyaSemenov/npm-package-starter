@@ -31,6 +31,8 @@ Dual CJS and ESM output, Node.js/pnpm, Biome, ESLint, PostgreSQL-in-CI, and a Vi
 
 The block files live under `blocks/` in this skill directory.
 Treat them as the source of truth.
+A block can still be wrong: judge its text and settings on their merits, and do not keep a flaw in a project because the block has it too.
+When work on a project reveals a flaw that comes from a block, propose fixing the block first, and then the projects that copied it.
 
 | Block             | Purpose                                                       |
 | ----------------- | ------------------------------------------------------------- |
