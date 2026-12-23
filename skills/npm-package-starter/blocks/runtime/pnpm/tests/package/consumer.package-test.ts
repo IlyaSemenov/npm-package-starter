@@ -1,10 +1,18 @@
 // Checks the packed package as a consumer project installs it; the `test:package` script builds it first.
 
 import { spawnSync } from "node:child_process"
-import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises"
 import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 
@@ -60,6 +68,21 @@ beforeAll(async () => {
     ],
     consumer,
   )
+  // Links to the installed dependencies keep the test independent of the network.
+  // Only the declared ones are linked, so that an import of an undeclared package fails.
+  const manifest = JSON.parse(
+    await readFile(join(root, "package.json"), "utf8"),
+  ) as Partial<
+    Record<"dependencies" | "peerDependencies", Record<string, string>>
+  >
+  for (const name of Object.keys({
+    ...manifest.dependencies,
+    ...manifest.peerDependencies,
+  })) {
+    const link = join(consumer, "node_modules", name)
+    await mkdir(dirname(link), { recursive: true })
+    await symlink(join(root, "node_modules", name), link)
+  }
   await cp(join(import.meta.dirname, "fixtures"), consumer, { recursive: true })
   await writeFile(
     join(consumer, "package.json"),
