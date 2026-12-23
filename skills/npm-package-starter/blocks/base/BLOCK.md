@@ -59,5 +59,6 @@ Copy to the project root:
   When the fixtures need an optional peer dependency of the package or an extra package, such as a database driver, list it in `dependencies` of `createConsumer`: npm-consumer adds neither by itself.
   When the declarations of a dependency have errors of their own, list it in `ignoreDependencyErrors` of the check rather than enable `skipLibCheck`, which would also skip the declarations of the package and of the consumer.
   Turn off `exactOptionalPropertyTypes` in `compilerOptions` of the check only when the types of a dependency are incompatible with it in a use that the fixtures need, and give the reason in a comment.
+- When a tool of the project requires `typescript` 6.x, such as `typescript-eslint` or `vue-tsc`, also install TypeScript 7 as `@typescript/native`, with the specifier from `linting/eslint/package.json`, and replace the compiler `typescript` with `@typescript/native` in `tests/package/consumer.package-test.ts`: otherwise both of its checks run TypeScript 6.
 - Tool installation and lockfile generation happen after the full block stack is assembled.
 - Other blocks may extend files from this block by merging same-path fragments or by adding more files alongside the base ones.

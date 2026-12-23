@@ -31,6 +31,8 @@ Merge into the matching files:
   In an existing project, pass only the added or changed packages.
 - `pnpm update --latest` also raises the alias of the minimum TypeScript version, `typescript-6`, to the latest major of `typescript`.
   Set it back to the latest release of its major, keeping the exact specifier, such as `pnpm add -D typescript-6@npm:typescript@6.0.3`; `npm view typescript@6 version --json` lists the releases.
+- `pnpm update --latest` also raises `@types/node` to its latest major.
+  Set it back to the major of the minimum Node.js version of `engines`, such as with `pnpm add -D @types/node@^24`.
 - Run `pnpm dedupe` after every dependency update.
 
 ## Notes

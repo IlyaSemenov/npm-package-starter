@@ -10,7 +10,7 @@ Use the package name from the user request; if it is missing and cannot be deriv
 3. `blocks/linting/oxc/`
 
 The default package publishes ESM only, and the maintainer releases it from a terminal.
-Apply `blocks/cjs/` immediately after `blocks/base/` when the package must also publish CommonJS output.
+Apply `blocks/cjs/` immediately after the runtime block when the package must also publish CommonJS output.
 Apply `blocks/ci/postgres/` after the default stack when the package tests need PostgreSQL in CI.
 Apply `blocks/docs/vitepress/` last when the package needs a documentation site.
 
@@ -41,9 +41,9 @@ Apply `blocks/docs/vitepress/` last when the package needs a documentation site.
    - If the GitHub repository or remote already exists, replace the repository-creation command with commands matching the actual state.
 9. Run `mise trust`.
 10. Run `mise install`.
-11. Run `bun install`, then update and deduplicate dependencies as described in `blocks/runtime/bun/BLOCK.md`.
+11. Install the dependencies with the package manager of the runtime block, then update and deduplicate them as described in its `BLOCK.md`.
 12. Run `mise lock`.
-13. Verify `bun test`, `bun run types`, `bun run lint`, `bun run build`, and `bun run test:package`; when `docs/vitepress` is applied, also verify `bun run docs:build`.
+13. Run the `test`, `types`, `lint`, `build`, and `test:package` scripts; when `docs/vitepress` is applied, also run `docs:build`.
 
 ## Report
 
@@ -55,7 +55,7 @@ Always tell the user:
 - which placeholders or publish-critical fields still need review
 - whether `bootstrap.md` was fully customized and remains ignored by Git
 - that all remaining repository and npm setup continues from `bootstrap.md`
-- whether `mise trust`, `mise install`, `bun install`, `mise lock`, test, types, lint, build, and the package test passed
+- whether `mise trust`, `mise install`, the installation of dependencies, `mise lock`, test, types, lint, build, and the package test passed
 - whether the docs build passed, when `docs/vitepress` is applied
 
 ## Constraints

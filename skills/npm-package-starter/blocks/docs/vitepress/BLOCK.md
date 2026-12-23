@@ -39,4 +39,8 @@ Merge into the matching files:
 - With `runtime/pnpm`, replace `bun install --frozen-lockfile` with `pnpm install --frozen-lockfile` in `docs.yml`, and `bun run docs:build` with `pnpm run docs:build` in `docs.yml` and the test workflow.
 - With `runtime/pnpm`, add `pnpm-workspace.yaml` with `esbuild: false` under `allowBuilds`, or merge the entry into an existing one.
   pnpm fails the installation while the build script of `esbuild`, a dependency of VitePress, is neither allowed nor denied, and VitePress works without running it.
+- With `runtime/pnpm` and `linting/eslint`, also add `vite@5.4.21` under `trustPolicyExclude` of `pnpm-workspace.yaml`.
+  The ESLint config adds `trustPolicy: no-downgrade` to this file.
+  Under this policy, pnpm rejects this version of Vite, a dependency of VitePress.
+  Its provenance shows that the publishing workflow of Vite built it from the tag `v5.4.21`.
 - Keep `docs.yml` on the same `actions/checkout` and mise versions as `test.yml`.
