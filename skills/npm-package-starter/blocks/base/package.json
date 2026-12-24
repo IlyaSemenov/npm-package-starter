@@ -38,9 +38,9 @@
     "@arethetypeswrong/core": "^0.18.5",
     "@changesets/cli": "^3.2.0",
     "changesets-release": "^2.4.1",
-    "npm-consumer": "^1.0.3",
+    "npm-consumer": "^1.2.0",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.11",
+    "tsdown": "^0.23.12",
     "typescript": "^7.1.2",
     "typescript-6": "npm:typescript@6.0.3"
   }
