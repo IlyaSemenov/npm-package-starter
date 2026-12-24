@@ -37,7 +37,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@changesets/cli": "^3.2.0",
-    "changesets-release": "^2.4.1",
+    "changesets-release": "^2.4.2",
     "npm-consumer": "^1.2.0",
     "publint": "^0.3.25",
     "tsdown": "^0.23.12",
