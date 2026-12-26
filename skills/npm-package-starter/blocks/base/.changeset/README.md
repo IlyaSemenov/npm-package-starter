@@ -21,6 +21,7 @@ See the [Changesets documentation](https://github.com/changesets/changesets) for
 
 - Briefly describe the user-observable change or new capability in the public contract, without implementation details or rationale.
   Prefer a single sentence.
+  The first release has no previous version to compare with, so its changeset says only "Initial release."
 - For a fix, describe the problem users saw, not how the fix works:
   - Avoid: "Compare cache keys by the normalized path instead of the raw argument."
   - Prefer: "Fix stale results when the same file is passed through different relative paths."
