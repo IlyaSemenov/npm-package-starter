@@ -11,6 +11,7 @@
   A need for an external service or a fixture of its own does not move a test there.
 - Add a scenario to the package test only if it can pass on the sources and fail because of how the package is built, published, installed, resolved, or imported; npm-consumer's [guide to choosing what to test](https://github.com/IlyaSemenov/npm-consumer#choosing-what-to-test) lists such scenarios.
 - Export a value of every new kind that users create with the package, such as a client or a plugin, from the consumer modules in `tests/package/fixtures/`, so that the package test emits its declaration.
+  When the package has several entry points, add for each one that exports values a fixture that imports only that entry point, and emit its declarations in a separate program, a `checkDeclarations` call of its own: other entry points in the program can hide a missing type.
 - Give each kind of test a file suffix that tells which script runs it:
   - `*.test.ts`: runtime tests, which the `test` script runs.
   - `*.type-test.ts`: compile-only type tests, which only the `types` script checks.

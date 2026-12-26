@@ -22,7 +22,7 @@ The package is at version 0.0.0 and has no users; remove this section with the i
 
 - Keep production code in `src/`.
 - Keep `src/index.ts` limited to explicit public exports.
-- Export from `src/index.ts` every type that the inferred types of public values reference, so that the declarations of a consumer module can name them; the package test emits such declarations.
+- Export from each entry point, such as `src/index.ts`, every type that the inferred types of its values reference, so that the declarations of a consumer module can name them; the package test emits such declarations.
 - Treat `package.json` exports and supported runtimes as public contracts.
 - Name a directory of one concept in the singular, such as `parser/`, and a directory of like items in the plural, such as `rules/`.
 
