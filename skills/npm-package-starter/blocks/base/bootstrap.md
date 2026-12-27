@@ -2,10 +2,10 @@
 
 This local checklist creates the GitHub repository for `package-name` and sets up its publishing in two phases:
 
-1. Initial publication: the maintainer publishes the first version from a terminal with `bun run release --publish=local`.
-2. First update: configure npm trusted publishing, so that `bun run release` publishes this and later versions from GitHub Actions with provenance.
+1. Initial publication: the maintainer publishes the first version with `bun run release`, which publishes a new package from their machine.
+2. First update: configure npm trusted publishing, so that the same command publishes this and later versions from GitHub Actions with provenance.
 
-npm trusts a publishing workflow only for a package that already exists, so the first version is published from a terminal.
+npm trusts a publishing workflow only for a package that already exists, so changesets-release publishes the first version from the machine it runs on, and GitHub Actions creates only its tag and GitHub Release.
 Run phase 2 only when the first update is ready to release, even if that is years after phase 1.
 A new trusted publisher expires unless it publishes within two days, so it cannot be configured in advance.
 
@@ -97,10 +97,10 @@ gh run watch "$run_id" --exit-status
 ### 6. Preview the initial release
 
 ```sh
-bun run release --dry-run --publish=local
+bun run release --dry-run
 ```
 
-The preview must show the release of `package-name@1.0.0` without warnings.
+The preview must show, without warnings, that `package-name@1.0.0` is published to npm from this machine as a new package.
 Fix the cause of any warning and repeat the preview.
 
 ### 7. Report to the user
@@ -114,13 +114,13 @@ The GitHub repository `OWNER/REPO` is created, and the test workflow passes.
 To publish `package-name@1.0.0` to npm and GitHub Releases, run in this directory:
 
 ```sh
-bun run release --publish=local
+bun run release
 ```
 
 It shows the release and asks for confirmation; npm then asks for authentication in the terminal or browser.
-If it stops with an error after the release commit, fix the cause and finish the release with `bun run release --resume --publish=local`.
+If it stops with an error after the release commit, fix the cause and finish the release with `bun run release --resume`.
 
-npm trusts a publishing workflow only for an existing package, so this first version is published from your terminal without provenance. Later versions are published from GitHub Actions once npm trusts the workflow, which is configured right before the first update because it expires if unused for two days.
+npm trusts a publishing workflow only for an existing package, so this first version is published from your machine without provenance. Later versions are published from GitHub Actions once npm trusts the workflow, which is configured right before the first update because it expires if unused for two days.
 
 Keep `bootstrap.md`. When the first update is ready to release, start an agent in this directory and send:
 
@@ -140,7 +140,7 @@ npm view package-name@1.0.0 version --prefer-online
 bun run release --dry-run
 ```
 
-If the preview reports that the release `Release package-name@1.0.0` is incomplete, stop and tell the user to finish it with `bun run release --resume --publish=local`.
+If the preview reports that the release `Release package-name@1.0.0` is incomplete, stop and tell the user to finish it with `bun run release --resume`.
 Otherwise, if npm does not have `package-name@1.0.0`, stop and tell the user to publish it as in step 7.
 If the preview shows no release, stop and tell the user to commit the update with its changesets to `main` and push it.
 Otherwise, the preview must show publishing from GitHub Actions without warnings.

@@ -67,7 +67,7 @@ After scaffolding, the generated `bootstrap.md` in the project root guides an ag
 
 The checklist has two phases:
 
-1. Initial publication, right after scaffolding: create the GitHub repository, then publish the first version from your terminal with `bun run release --publish=local`, because npm trusts a publishing workflow only for an existing package.
+1. Initial publication, right after scaffolding: create the GitHub repository, then publish the first version with `bun run release`, which publishes it from your machine, because npm trusts a publishing workflow only for an existing package.
 2. First update, whenever it is ready: configure npm trusted publishing, then release the update with `bun run release`, which publishes it from GitHub Actions.
 
 Trusted publishing is configured only right before the first update because a new configuration expires unless it publishes within two days.
