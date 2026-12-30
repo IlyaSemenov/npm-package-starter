@@ -10,6 +10,15 @@ let consumer: Consumer
 beforeAll(async () => {
   consumer = await createConsumer({
     fixtures: join(import.meta.dirname, "fixtures"),
+    // The strict installation fails if `engines.node` of the package excludes the current Node.js version.
+    install: [
+      "npm",
+      "install",
+      "--prefer-offline",
+      "--engine-strict",
+      "--no-audit",
+      "--no-fund",
+    ],
   })
 })
 
